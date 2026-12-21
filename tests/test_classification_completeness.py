@@ -27,6 +27,7 @@ Run with either:
     pytest tests/test_classification_completeness.py
 """
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -34,11 +35,23 @@ from pathlib import Path
 REPO = Path(__file__).parent.parent
 TABLE = REPO / "docs" / "principle-vs-posture-classification.md"
 
-# The in-scope entries, counted from the site spec
-# (~/workspace/cheddar-revisit/cheddar-site-spec-draft-2026-12-04.md):
-# §1.3 "What the site is NOT" has five bullets; §10 has D1-D8.
-SECTION_13_ENTRIES = ["1.3-1", "1.3-2", "1.3-3", "1.3-4", "1.3-5"]
-D_SERIES_ENTRIES = ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"]
+# The in-scope entries are read from tests/classification_scope.json —
+# this repo's recorded copy of the census, counted from the external
+# site spec draft (~/workspace/cheddar-revisit/cheddar-site-spec-draft-
+# 2026-12-04.md: §1.3 "What the site is NOT" has five bullets; §10 has
+# D1–D8) and re-verified against it 2026-12-21. Before that date the
+# lists were hardcoded here from the draft, so a spec change would
+# have drifted the test's expectations without anything failing
+# (Spark dual coverage, 2026-12-21; DECISIONS D-2026-12-21-TEST-SCOPE).
+# If the spec's census changes, update the scope file in the same
+# change — that is the honest, visible step this indirection buys.
+_SCOPE = json.loads(
+    (Path(__file__).parent / "classification_scope.json").read_text(
+        encoding="utf-8"
+    )
+)
+SECTION_13_ENTRIES = _SCOPE["section_13_entries"]
+D_SERIES_ENTRIES = _SCOPE["d_series_entries"]
 EXPECTED_ENTRIES = SECTION_13_ENTRIES + D_SERIES_ENTRIES
 
 RECOGNISED_STATES = ("PRINCIPLE", "POSTURE", "OPEN", "RULED")
