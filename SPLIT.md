@@ -47,3 +47,10 @@ see that repo's SPLIT.md for the full classification table.
 4. **AGENTS.md** (agent guidance for implementing tooling) has its
    primary home in cheddar-app. It is stale in the same family the
    2026-12-21 coherence pass flagged; not edited in this lane.
+5. **One app test reads a file from this repo.**
+   cheddar-app's `tests/test_classification_completeness.py` reads
+   `docs/principle-vs-posture-classification.md` here. Until that test
+   or table gets a decided home (follow-up recorded in cheddar-app's
+   SPLIT.md item 3), that one document is load-bearing for the app's
+   test suite — edits to it should be made knowing the app tests
+   against its table.
