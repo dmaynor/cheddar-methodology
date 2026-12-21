@@ -924,8 +924,14 @@ cheddar-methodology repo root). Both items are NOT DONE.
    validates that repo's `schemas/examples/`; it has never checked this
    repo's prose documents. Follow-up: a docs checker for the methodology
    (link integrity, status-marker honesty, cross-references), or a
-   cross-repo CI that runs one. Until then, methodology docs are
-   human-reviewed only — stated plainly, not hidden.
+   cross-repo CI that runs one. **Partially landed 2026-12-21
+   (D-2026-12-21-TEST-HOME):** the classification-completeness check
+   moved here from cheddar-app and runs in this repo's CI
+   (`.github/workflows/ci.yml`) — `docs/principle-vs-posture-
+   classification.md` is mechanically checked, planted fixtures
+   included. The general docs checker remains NOT DONE; the rest of
+   the methodology docs are human-reviewed only — stated plainly,
+   not hidden.
 2. **Build-time readers of this repo's docs.** cheddar-app's
    `site/build.py` and `tools/build_docs_pdf.py` read `docs/` from this
    repo at build time. Follow-up is owned there (its SPLIT.md items 1–2):

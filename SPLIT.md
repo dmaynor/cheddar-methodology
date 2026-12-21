@@ -35,10 +35,14 @@ see that repo's SPLIT.md for the full classification table.
 2. **Docs validation.** The lint suite (`lint/run_all.py --examples
    --strict`) validates the *schema examples* in cheddar-app's
    `schemas/examples/`; it has never linted this repo's prose. So the
-   methodology's documents currently have no mechanical checker of their
-   own. **Follow-up (filed in docs/NEXT_STEPS.md, "Split follow-ups
-   (2026-12-21)"): a docs checker for the methodology, or a cross-repo CI
-   that runs it — NOT DONE in the split lane.**
+   methodology's documents currently have no *general* mechanical
+   checker of their own. **Follow-up (filed in docs/NEXT_STEPS.md,
+   "Split follow-ups (2026-12-21)"): a docs checker for the
+   methodology, or a cross-repo CI that runs it — NOT DONE in the
+   split lane.** First instalment landed 2026-12-21 under
+   D-2026-12-21-TEST-HOME: the classification-completeness check
+   (item 5 below) now lives in this repo and runs in its CI — one
+   document mechanically checked; the general checker remains open.
 3. **The site generator and PDF builder live in cheddar-app** (`site/`,
    `tools/`) and read this repo's `docs/` at build time (`docs/MANIFESTO.md`,
    `docs/features.md`, and the docs set generally). Recorded as a
@@ -47,10 +51,15 @@ see that repo's SPLIT.md for the full classification table.
 4. **AGENTS.md** (agent guidance for implementing tooling) has its
    primary home in cheddar-app. It is stale in the same family the
    2026-12-21 coherence pass flagged; not edited in this lane.
-5. **One app test reads a file from this repo.**
-   cheddar-app's `tests/test_classification_completeness.py` reads
-   `docs/principle-vs-posture-classification.md` here. Until that test
-   or table gets a decided home (follow-up recorded in cheddar-app's
-   SPLIT.md item 3), that one document is load-bearing for the app's
-   test suite — edits to it should be made knowing the app tests
-   against its table.
+5. **One app test read a file from this repo — RESOLVED
+   2026-12-21.** cheddar-app's
+   `tests/test_classification_completeness.py` read
+   `docs/principle-vs-posture-classification.md` here, and its 9 tests
+   failed in the app repo on the missing file. By David's ruling
+   (2026-12-21; DECISIONS **D-2026-12-21-TEST-HOME**) the test moved
+   to this repo, where its subject lives: it now sits at
+   `tests/test_classification_completeness.py` here, runs in this
+   repo's CI (`.github/workflows/ci.yml`), and passes 9/9 against the
+   real table, planted fixtures included. The seam is closed; the
+   classification table is load-bearing for *this* repo's suite now,
+   which is where the load belongs.

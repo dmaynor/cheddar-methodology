@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  classification-completeness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Classification completeness check (Addendum BF)
+        # Stdlib only (unittest/pathlib/re): no dependencies to install.
+        # Enforces that docs/principle-vs-posture-classification.md
+        # classifies every in-scope entry, with planted fixtures
+        # proving the check fires. Moved here from cheddar-app by
+        # David's 2026-12-21 ruling (DECISIONS D-2026-12-21-TEST-HOME):
+        # the test exercises this repo's doctrine record, not app
+        # behaviour.
+        run: |
+          python -m unittest discover -s tests -v
